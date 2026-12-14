@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>1.4 Lab Tasks - DOM Selection</title>
+<style>
+  body{font-family:'Segoe UI', Arial; background:#F6F1E9; margin:0; padding:22px; color:#2B2B2B;}
+  .header{background:linear-gradient(to right,#3E3A34,#8A7A63); color:#FDFBF7; text-align:center; padding:28px; border-radius:16px; box-shadow:0 8px 25px rgba(0,0,0,0.12);}
+  .header h1{margin:0; font-weight:600;}
+  .header p{margin:8px 0 0 0; font-size:14px; color:#E8DDCB;}
+  .card{background:#FFFDF9; max-width:800px; margin:20px auto; padding:22px 26px; border-radius:14px; border-left:4px solid #C2A878; box-shadow:0 4px 18px rgba(0,0,0,0.06);}
+  .tag{background:#EFE7D8; color:#7A6A4F; font-size:11px; font-weight:bold; padding:5px 12px; border-radius:20px; letter-spacing:1px;}
+  .card h3{color:#4A443B; margin:12px 0;}
+  .para{background:#F8F4EC; border:1px solid #E8DDCB; padding:10px 15px; border-radius:9px; margin:8px 0;}
+  button{background:#3E3A34; color:#FDFBF7; border:none; padding:11px 22px; border-radius:9px; cursor:pointer; font-size:15px;}
+  button:hover{background:#8A7A63;}
+  .yellow{background:#F9F1DC; border:1px dashed #C2A878; padding:15px; border-radius:9px; color:#5A4A2E;}
+  .console{background:#2B2823; color:#E8DDCB; max-width:800px; margin:20px auto; padding:22px; border-radius:14px; font-family:monospace; line-height:1.8;}
+  .console b{color:#D9BE8C;}
+  .footer{text-align:center; color:#8A7A63; font-size:13px;}
+  #output{margin-top:12px; background:#F6F1E9; padding:10px; border-radius:8px;}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>1.4 Lab Tasks</h1>
+  <p>DOM Selection Methods • By Suman Zehra • BSCS</p>
+</div>
+
+<div class="card">
+  <span class="tag">TASK 1</span>
+  <h3>Three Headings with Different IDs</h3>
+  <p>This task selects three headings using getElementById() method.</p>
+  <h1 id="heading1">Suman Zehra</h1>
+  <h2 id="heading2">BS Computer Science</h2>
+  <h3 id="heading3">Web Technology Lab</h3>
+</div>
+
+<div class="card">
+  <span class="tag">TASK 2</span>
+  <h3>Three Paragraphs with Same Class</h3>
+  <p>All three paragraphs have the same class, but querySelector() selects only the first one.</p>
+  <div class="para"><p class="myPara">My name is Suman Zehra.</p></div>
+  <div class="para"><p class="myPara">I am a student of BS Computer Science.</p></div>
+  <div class="para"><p class="myPara">I am learning Web Technology and I enjoy creating web pages using HTML, CSS and JavaScript.</p></div>
+</div>
+
+<div class="card">
+  <span class="tag">TASK 3</span>
+  <h3>Select Button by ID</h3>
+  <p>This button is selected by its ID and its text is shown in the console.</p>
+  <button id="myBtn">Click Me - Suman</button>
+</div>
+
+<div class="card">
+  <span class="tag">TASK 4</span>
+  <h3>Select Element by CSS Class Selector</h3>
+  <p>This box is selected using a CSS class selector.</p>
+  <div class="yellow" id="box">Hello, I am Suman Zehra from BSCS Department.</div>
+</div>
+
+<div class="card">
+  <span class="tag">TASK 5</span>
+  <h3>Heading, Paragraph & Button Together</h3>
+  <p>In this task, heading, paragraph and button are selected together.</p>
+  <h2 id="mainHeading">About Me</h2>
+  <p id="mainPara">My name is Suman Zehra. I am a BSCS student.</p>
+  <button id="showBtn" onclick="showAll()">Show All</button>
+  <p id="output"></p>
+</div>
+
+<div class="console">
+  <b>> CONSOLE OUTPUT</b><br>
+  <span id="consoleOut"></span>
+</div>
+
+<p class="footer">Created by Suman Zehra • BSCS • Web Technology Lab • 1.4 DOM Selection</p>
+
+<script>
+  let h1 = document.getElementById("heading1");
+  let h2 = document.getElementById("heading2");
+  let h3 = document.getElementById("heading3");
+  let firstPara = document.querySelector(".myPara");
+  let btn = document.getElementById("myBtn");
+  let box = document.querySelector(".yellow");
+  let mainH = document.getElementById("mainHeading");
+  let mainP = document.getElementById("mainPara");
+  let showBtn = document.querySelector("#showBtn");
+  document.getElementById("consoleOut").innerHTML =
+    "Task 1 - Heading 1: " + h1.textContent + "<br>" +
+    "Task 1 - Heading 2: " + h2.textContent + "<br>" +
+    "Task 1 - Heading 3: " + h3.textContent + "<br><br>" +
+    "Task 2 - First Paragraph: " + firstPara.textContent + "<br>" +
+    "Task 3 - Button Text: " + btn.textContent + "<br>" +
+    "Task 4 - Box by Class: " + box.textContent + "<br><br>" +
+    "Task 5 - Main Heading: " + mainH.textContent + "<br>" +
+    "Task 5 - Main Para: " + mainP.textContent + "<br>" +
+    "Task 5 - Button: " + showBtn.textContent;
+  function showAll(){
+    let heading = document.getElementById("mainHeading");
+    let para = document.getElementById("mainPara");
+    let button = document.querySelector("#showBtn");
+    document.getElementById("output").innerHTML =
+      "Heading: " + heading.textContent + "<br>" +
+      "Para: " + para.textContent + "<br>" +
+      "Button: " + button.textContent;
+  }
+</script>
+</body>
+</html>

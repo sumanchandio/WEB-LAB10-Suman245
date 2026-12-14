@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>3.4 Lab Tasks - DOM Manipulation</title>
+<style>
+  body{font-family:'Segoe UI', Arial; background:#F6F1E9; margin:0; padding:22px; color:#2B2B2B;}
+  .header{background:linear-gradient(to right,#3E3A34,#8A7A63); color:#FDFBF7; text-align:center; padding:28px; border-radius:16px; box-shadow:0 8px 25px rgba(0,0,0,0.12);}
+  .header h1{margin:0; font-weight:600;}
+  .header p{margin:8px 0 0 0; font-size:14px; color:#E8DDCB;}
+  .card{background:#FFFDF9; max-width:800px; margin:20px auto; padding:22px 26px; border-radius:14px; border-left:4px solid #C2A878; box-shadow:0 4px 18px rgba(0,0,0,0.06);}
+  .tag{background:#EFE7D8; color:#7A6A4F; font-size:11px; font-weight:bold; padding:5px 12px; border-radius:20px; letter-spacing:1px;}
+  .card h3{color:#4A443B; margin:12px 0;}
+  button{background:#3E3A34; color:#FDFBF7; border:none; padding:10px 20px; border-radius:9px; cursor:pointer; font-size:14px; margin:5px 5px 5px 0;}
+  button:hover{background:#8A7A63;}
+  button.del{background:#A85D3A; padding:6px 12px; font-size:13px; margin-left:10px;}
+  input{padding:10px 12px; border:1px solid #D9CDB8; border-radius:9px; width:65%; font-size:14px; background:#F8F4EC;}
+  .box{background:#F8F4EC; border:1px solid #E8DDCB; padding:14px 16px; border-radius:9px; margin-top:12px;}
+  .yellow{background:#F9F1DC; border:1px dashed #C2A878; padding:15px; border-radius:9px; color:#5A4A2E;}
+  ul{list-style:none; padding:0;}
+  li{background:#F8F4EC; border:1px solid #E8DDCB; padding:10px 14px; border-radius:9px; margin:7px 0; display:flex; justify-content:space-between; align-items:center;}
+  .footer{text-align:center; color:#8A7A63; font-size:13px;}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>3.4 Lab Tasks</h1>
+  <p>DOM Manipulation • By Suman Zehra • BSCS</p>
+</div>
+
+<div class="card">
+  <span class="tag">TASK 1</span>
+  <h3>Add New Paragraph on Button Click</h3>
+  <p>When the button is clicked, a new paragraph about me is added.</p>
+  <button onclick="addPara()">Add Paragraph</button>
+  <div class="box" id="paraArea">
+    <p>My name is Suman Zehra. I am a BSCS student.</p>
+  </div>
+</div>
+
+<div class="card">
+  <span class="tag">TASK 2</span>
+  <h3>Create New Heading using createElement()</h3>
+  <p>A new heading is created using createElement() method.</p>
+  <button onclick="addHeading()">Create Heading</button>
+  <div class="box" id="headingArea"></div>
+</div>
+
+<div class="card">
+  <span class="tag">TASK 3</span>
+  <h3>Remove Element using remove()</h3>
+  <p>This element is removed using remove() method.</p>
+  <div class="yellow" id="removeBox">Hello, I am Suman Zehra from BSCS Department.</div>
+  <br>
+  <button onclick="removeElement()">Remove Element</button>
+  <button onclick="bringBack()">Bring Back</button>
+</div>
+
+<div class="card">
+  <span class="tag">TASK 4</span>
+  <h3>Dynamic To-Do List</h3>
+  <p>Add your daily tasks here and delete them when completed.</p>
+  <input type="text" id="todoInput" placeholder="Enter your task...">
+  <button onclick="addTodo()">Add Task</button>
+  <ul id="todoList"></ul>
+</div>
+
+<div class="card">
+  <span class="tag">TASK 5</span>
+  <h3>Generate 5 List Items using Loop</h3>
+  <p>Five list items are generated automatically using a JavaScript loop.</p>
+  <button onclick="generateList()">Generate List</button>
+  <ul id="fiveList"></ul>
+</div>
+
+<div class="card">
+  <span class="tag">TASK 6</span>
+  <h3>Student List - Add & Remove Names</h3>
+  <p>Add student names and remove any name individually.</p>
+  <input type="text" id="studentInput" placeholder="Enter student name...">
+  <button onclick="addStudent()">Add Student</button>
+  <ul id="studentList"></ul>
+</div>
+
+<p class="footer">Created by Suman Zehra • BSCS • Web Technology Lab • 3.4 DOM Manipulation</p>
+
+<script>
+  let count = 1;
+  let introLines = [
+    "I am a student of BS Computer Science.",
+    "I am learning Web Technology.",
+    "I enjoy creating web pages using HTML, CSS and JavaScript.",
+    "In future, I want to become a web developer."
+  ];
+  function addPara(){
+    let p = document.createElement("p");
+    p.textContent = introLines[(count-1) % introLines.length];
+    document.getElementById("paraArea").appendChild(p);
+    count++;
+  }
+  let hCount = 1;
+  function addHeading(){
+    let h = document.createElement("h2");
+    h.textContent = "New Heading " + hCount + " - Suman Zehra";
+    h.style.color = "#4A443B";
+    document.getElementById("headingArea").appendChild(h);
+    hCount++;
+  }
+  function removeElement(){
+    let box = document.getElementById("removeBox");
+    if(box){ box.remove(); }
+  }
+  function bringBack(){
+    if(!document.getElementById("removeBox")){
+      let div = document.createElement("div");
+      div.id = "removeBox";
+      div.className = "yellow";
+      div.textContent = "Hello, I am Suman Zehra from BSCS Department.";
+      let card = document.querySelectorAll(".card")[2];
+      card.insertBefore(div, card.querySelector("br"));
+    }
+  }
+  function addTodo(){
+    let input = document.getElementById("todoInput");
+    let value = input.value.trim();
+    if(value === "") return;
+    let li = document.createElement("li");
+    li.innerHTML = "<span>" + value + "</span>";
+    let del = document.createElement("button");
+    del.textContent = "Delete";
+    del.className = "del";
+    del.onclick = function(){ li.remove(); };
+    li.appendChild(del);
+    document.getElementById("todoList").appendChild(li);
+    input.value = "";
+  }
+  function generateList(){
+    let list = document.getElementById("fiveList");
+    list.innerHTML = "";
+    for(let i = 1; i <= 5; i++){
+      let li = document.createElement("li");
+      li.textContent = "List Item " + i + " - Suman Zehra";
+      list.appendChild(li);
+    }
+  }
+  function addStudent(){
+    let input = document.getElementById("studentInput");
+    let value = input.value.trim();
+    if(value === "") return;
+    let li = document.createElement("li");
+    li.innerHTML = "<span>" + value + "</span>";
+    let del = document.createElement("button");
+    del.textContent = "Remove";
+    del.className = "del";
+    del.onclick = function(){ li.remove(); };
+    li.appendChild(del);
+    document.getElementById("studentList").appendChild(li);
+    input.value = "";
+  }
+</script>
+</body>
+</html>

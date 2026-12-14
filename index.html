@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Final Lab Assessment - Product Management System</title>
+<style>
+  body{font-family:'Segoe UI', Arial; background:#F6F1E9; margin:0; padding:22px; color:#2B2B2B;}
+  .header{background:linear-gradient(to right,#3E3A34,#8A7A63); color:#FDFBF7; text-align:center; padding:30px; border-radius:16px; box-shadow:0 8px 25px rgba(0,0,0,0.12);}
+  .header h1{margin:0; font-weight:600;}
+  .header p{margin:8px 0 0 0; font-size:14px; color:#E8DDCB;}
+  .card{background:#FFFDF9; max-width:850px; margin:20px auto; padding:22px 26px; border-radius:14px; border-left:4px solid #C2A878; box-shadow:0 4px 18px rgba(0,0,0,0.06);}
+  .tag{background:#EFE7D8; color:#7A6A4F; font-size:11px; font-weight:bold; padding:5px 12px; border-radius:20px; letter-spacing:1px;}
+  .card h3{color:#4A443B; margin:12px 0;}
+  .card p{color:#6B6257; font-size:14px;}
+  input{padding:11px 12px; border:1px solid #D9CDB8; border-radius:9px; font-size:14px; background:#F8F4EC; margin:5px 5px 5px 0; width:30%;}
+  button{background:#3E3A34; color:#FDFBF7; border:none; padding:11px 20px; border-radius:9px; cursor:pointer; font-size:14px; margin:5px 5px 5px 0;}
+  button:hover{background:#8A7A63;}
+  button.del{background:#A85D3A; padding:6px 12px; font-size:13px; margin:0;}
+  button.green{background:#6B7A4F;}
+  button.gold{background:#8A7A63;}
+  .box{background:#F8F4EC; border:1px solid #E8DDCB; padding:14px 16px; border-radius:9px; margin-top:12px; min-height:20px;}
+  .yellow{background:#F9F1DC; border:1px dashed #C2A878; padding:15px; border-radius:9px; color:#5A4A2E;}
+  ul{list-style:none; padding:0;}
+  li{background:#F8F4EC; border:1px solid #E8DDCB; padding:12px 14px; border-radius:9px; margin:7px 0; display:flex; justify-content:space-between; align-items:center;}
+  .totalBox{background:#3E3A34; color:#FDFBF7; text-align:center; padding:18px; border-radius:12px; font-size:18px; font-weight:600;}
+  .totalBox span{color:#D9BE8C;}
+  .footer{text-align:center; color:#8A7A63; font-size:13px;}
+  #message{color:#6B7A4F; font-weight:600;}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>Final Lab Assessment</h1>
+  <p>Dynamic Product Management System • By Suman Zehra • BSCS</p>
+</div>
+
+<div class="card">
+  <span class="tag">ABOUT THIS PROJECT</span>
+  <h3>Welcome to My Product Store</h3>
+  <p>My name is Suman Zehra. I am a BSCS student. This application allows users to add products, display product information, remove products, and calculate total price using JavaScript array methods like map(), filter() and reduce().</p>
+  <p id="welcomeMsg">Welcome, Suman!</p>
+</div>
+
+<div class="card">
+  <span class="tag">ADD PRODUCT</span>
+  <h3>Add New Product</h3>
+  <p>Enter product name and price, then click Add Product.</p>
+  <input type="text" id="productName" placeholder="Product Name e.g. Laptop">
+  <input type="number" id="productPrice" placeholder="Price e.g. 50000">
+  <button id="addBtn" onclick="addProduct()">Add Product</button>
+  <p id="message"></p>
+</div>
+
+<div class="card">
+  <span class="tag">PRODUCT LIST</span>
+  <h3>All Products</h3>
+  <p>Products are added dynamically using createElement() and appendChild().</p>
+  <ul id="productList"></ul>
+  <div class="yellow" id="noProduct">No products added yet. Add your first product above.</div>
+</div>
+
+<div class="card">
+  <span class="tag">ARRAY METHODS</span>
+  <h3>map() • filter() • reduce()</h3>
+  <p>Use these buttons to test JavaScript array methods.</p>
+  <button class="green" onclick="showNames()">Show Names - map()</button>
+  <button class="gold" onclick="showExpensive()">Above 1000 - filter()</button>
+  <button onclick="showAllProducts()">Show All</button>
+  <div class="box" id="methodOutput">Click any button above to see result here.</div>
+</div>
+
+<div class="card">
+  <div class="totalBox">Total Price: <span id="totalPrice">Rs 0</span> &nbsp; | &nbsp; Total Products: <span id="totalCount">0</span></div>
+  <br>
+  <button onclick="changeTheme()">Change Heading Style</button>
+  <p id="themeMsg"></p>
+</div>
+
+<p class="footer">Created by Suman Zehra • BSCS • Web Technology Lab • Final Assessment</p>
+
+<script>
+  // Select elements using getElementById() and querySelector()
+  let nameInput = document.getElementById("productName");
+  let priceInput = document.getElementById("productPrice");
+  let productList = document.getElementById("productList");
+  let totalPriceEl = document.querySelector("#totalPrice");
+  let totalCountEl = document.querySelector("#totalCount");
+  let welcome = document.getElementById("welcomeMsg");
+
+  // Use textContent and style
+  welcome.textContent = "Welcome, Suman Zehra - Manage Your Products Here!";
+  welcome.style.color = "#6B7A4F";
+  welcome.style.fontWeight = "bold";
+
+  let products = [
+    { name: "Laptop", price: 85000 },
+    { name: "Headphones", price: 3500 },
+    { name: "Mouse", price: 1200 }
+  ];
+
+  function displayProducts(listToShow){
+    productList.innerHTML = "";
+    if(listToShow.length === 0){
+      document.getElementById("noProduct").style.display = "block";
+    } else {
+      document.getElementById("noProduct").style.display = "none";
+    }
+
+    // Use createElement() and appendChild()
+    listToShow.forEach(function(product, index){
+      let li = document.createElement("li");
+      let span = document.createElement("span");
+      span.textContent = product.name + " - Rs " + product.price;
+      li.appendChild(span);
+
+      let delBtn = document.createElement("button");
+      delBtn.textContent = "Remove";
+      delBtn.className = "del";
+      // Use remove()
+      delBtn.onclick = function(){
+        let realIndex = products.indexOf(product);
+        products.splice(realIndex, 1);
+        displayProducts(products);
+        updateTotal();
+      };
+      li.appendChild(delBtn);
+      productList.appendChild(li);
+    });
+  }
+
+  function addProduct(){
+    let name = nameInput.value.trim();
+    let price = parseInt(priceInput.value);
+    if(name === "" || isNaN(price)){
+      document.getElementById("message").textContent = "Please enter both name and price.";
+      document.getElementById("message").style.color = "#A85D3A";
+      return;
+    }
+    products.push({ name: name, price: price });
+    displayProducts(products);
+    updateTotal();
+    document.getElementById("message").textContent = name + " added successfully!";
+    document.getElementById("message").style.color = "#6B7A4F";
+    nameInput.value = "";
+    priceInput.value = "";
+  }
+
+  // Use map() to display product names
+  function showNames(){
+    let names = products.map(function(p){ return p.name; });
+    let out = document.getElementById("methodOutput");
+    out.textContent = "Product Names using map(): " + names.join(", ");
+    out.style.color = "#4A443B";
+    out.style.fontWeight = "bold";
+  }
+
+  // Use filter() to display products above specified price
+  function showExpensive(){
+    let expensive = products.filter(function(p){ return p.price > 1000; });
+    if(expensive.length === 0){
+      document.getElementById("methodOutput").textContent = "No products above Rs 1000.";
+    } else {
+      let text = expensive.map(function(p){ return p.name + " - Rs " + p.price; }).join(" | ");
+      document.getElementById("methodOutput").textContent = "Products above Rs 1000 using filter(): " + text;
+    }
+  }
+
+  function showAllProducts(){
+    displayProducts(products);
+    document.getElementById("methodOutput").textContent = "Showing all products.";
+  }
+
+  // Use reduce() to calculate total price
+  function updateTotal(){
+    let total = products.reduce(function(sum, p){ return sum + p.price; }, 0);
+    totalPriceEl.textContent = "Rs " + total;
+    totalCountEl.textContent = products.length;
+  }
+
+  function changeTheme(){
+    let heading = document.querySelector(".header h1");
+    heading.textContent = "Suman's Product Store";
+    heading.style.color = "#D9BE8C";
+    document.getElementById("themeMsg").textContent = "Heading text and style changed using textContent and style!";
+  }
+
+  displayProducts(products);
+  updateTotal();
+</script>
+</body>
+</html>
